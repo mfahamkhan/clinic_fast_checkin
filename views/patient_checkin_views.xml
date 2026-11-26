@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_patient_checkin_search" model="ir.ui.view">
+        <field name="name">patient.checkin.search</field>
+        <field name="model">patient.checkin</field>
+        <field name="arch" type="xml">
+            <search string="Search Check-Ins">
+                <field name="name" string="Patient Name"/>
+                <field name="token_number" string="Token No."/>
+                <field name="department_id" string="Department"/>
+                <field name="doctor_id" string="Doctor"/>
+                <filter string="Today" name="filter_today"
+                        domain="[('booking_date','=', context_today())]"/>
+                <filter string="Waiting" name="filter_waiting"
+                        domain="[('state','=','draft')]"/>
+                <filter string="Visited" name="filter_visited"
+                        domain="[('state','=','done')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Department" name="group_department"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter string="Doctor" name="group_doctor"
+                            context="{'group_by': 'doctor_id'}"/>
+                    <filter string="Date" name="group_date"
+                            context="{'group_by': 'booking_date'}"/>
+                    <filter string="Status" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_patient_checkin_list" model="ir.ui.view">
+        <field name="name">patient.checkin.list</field>
+        <field name="model">patient.checkin</field>
+        <field name="arch" type="xml">
+            <list string="Patient Check-Ins" decoration-success="state == 'done'"
+                  decoration-info="state == 'draft'">
+                <field name="token_number" string="Token" readonly="1"/>
+                <field name="name" string="Patient Name"/>
+                <field name="department_id" string="Department"/>
+                <field name="doctor_id" string="Doctor"/>
+                <field name="amount" string="Fee"/>
+                <field name="booking_date" string="Date"/>
+                <field name="state" string="Status" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_patient_checkin_form" model="ir.ui.view">
+        <field name="name">patient.checkin.form</field>
+        <field name="model">patient.checkin</field>
+        <field name="arch" type="xml">
+            <form string="Patient Check-In">
+                <header>
+                    <button name="action_mark_visited" type="object"
+                            string="Mark as Visited"
+                            class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_reset_waiting" type="object"
+                            string="Reset to Waiting"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Patient Name"/>
+                        <h1>
+                            <field name="name" placeholder="Enter patient full name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Registration Details">
+                            <field name="department_id"/>
+                            <field name="doctor_id"
+                                   domain="[('department_id','=',department_id),('active','=',True)]"/>
+                            <field name="amount" string="Fee Amount"/>
+                            <field name="booking_date"/>
+                        </group>
+                        <group string="Token">
+                            <field name="token_number" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_patient_checkin_dashboard" model="ir.ui.view">
+        <field name="name">patient.checkin.dashboard</field>
+        <field name="model">patient.checkin</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Fast Check-In Dashboard"
+                  class="clinic_fast_checkin_dashboard">
+
+                <field name="state" invisible="1"/>
+                <field name="token_number" invisible="1"/>
+
+                <div class="o_checkin_dashboard_root">
+
+                    <div class="o_checkin_ledger_panel">
+                        <div class="o_checkin_ledger_header">
+                            <span class="o_checkin_ledger_title">
+                                Today's Check-In Log
+                            </span>
+                            <span class="o_checkin_ledger_date" id="ledger_today_date"/>
+                        </div>
+
+                        <div class="o_checkin_ledger_search_bar">
+                            <input type="text"
+                                   id="checkin_search_input"
+                                   placeholder="Search patient name or token..."
+                                   autocomplete="off"/>
+                            <div class="o_checkin_filter_btns">
+                                <button class="o_checkin_filter_btn o_checkin_filter_active"
+                                        data-filter="all">All</button>
+                                <button class="o_checkin_filter_btn"
+                                        data-filter="draft">Waiting</button>
+                                <button class="o_checkin_filter_btn"
+                                        data-filter="done">Visited</button>
+                            </div>
+                        </div>
+
+                        <div class="o_checkin_ledger_table_wrapper">
+                            <table class="o_checkin_ledger_table" id="checkin_ledger_table">
+                                <thead>
+                                    <tr>
+                                        <th>Token</th>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Fee</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="checkin_ledger_body">
+                                    <tr>
+                                        <td colspan="5" class="o_checkin_ledger_empty">
+                                            Loading today's records...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="o_checkin_ledger_summary" id="checkin_ledger_summary">
+                            <span id="ledger_total_count">0 patients today</span>
+                            <span id="ledger_total_fees">Total: 0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="o_checkin_form_panel">
+                        <div class="o_checkin_card">
+
+                            <div class="o_checkin_card_header">
+                                <div class="o_checkin_card_icon">+</div>
+                                <div class="o_checkin_card_title">Patient Registration</div>
+                                <div class="o_checkin_card_subtitle">
+                                    Fast Check-In &#183; Token Auto-Generated
+                                </div>
+                            </div>
+
+                            <div class="o_checkin_card_body">
+
+                                <div class="o_checkin_field_row">
+                                    <div class="o_checkin_label">
+                                        Department
+                                    </div>
+                                    <field name="department_id"
+                                           options="{'no_create': true, 'no_open': true}"
+                                           readonly="state == 'done'"
+                                           class="o_checkin_field_input"
+                                           id="fci_department"/>
+                                </div>
+
+                                <div class="o_checkin_field_row">
+                                    <div class="o_checkin_label">
+                                        Assigned Doctor
+                                    </div>
+                                    <field name="doctor_id"
+                                           domain="[('department_id','=',department_id),('active','=',True)]"
+                                           options="{'no_create': true, 'no_open': true}"
+                                           readonly="state == 'done'"
+                                           class="o_checkin_field_input"
+                                           id="fci_doctor"/>
+                                </div>
+
+                                <div class="o_checkin_field_row o_checkin_token_row">
+                                    <div class="o_form_label o_checkin_label">Token No.</div>
+                                    <div class="o_checkin_token_badge" id="fci_token_display">
+                                        Auto on Save
+                                    </div>
+                                </div>
+
+                                <div class="o_checkin_field_row">
+                                    <div class="o_checkin_label">
+                                        Fee Amount
+                                    </div>
+                                    <field name="amount"
+                                           widget="float"
+                                           digits="[10,2]"
+                                           readonly="state == 'done'"
+                                           class="o_checkin_field_input"
+                                           id="fci_amount"/>
+                                </div>
+
+                                <div class="o_checkin_field_row">
+                                    <div class="o_checkin_label">
+                                        Patient Name
+                                    </div>
+                                    <field name="name"
+                                           placeholder="Enter full patient name..."
+                                           readonly="state == 'done'"
+                                           class="o_checkin_field_input"
+                                           id="fci_name"/>
+                                </div>
+
+                                <div class="o_checkin_field_row">
+                                    <div class="o_checkin_label">
+                                        Booking Date
+                                    </div>
+                                    <field name="booking_date"
+                                           class="o_checkin_field_input"
+                                           id="fci_date"/>
+                                </div>
+
+                                <div class="o_checkin_action_row">
+                                    <button type="object"
+                                            name="action_mark_visited"
+                                            class="o_checkin_confirm_btn"
+                                            id="btn_confirm_registry"
+                                            invisible="state == 'done'">
+                                        &#10003;  Confirm Registry &amp; Print Token
+                                    </button>
+                                    <div class="o_checkin_done_badge"
+                                         invisible="state == 'draft'">
+                                        &#10003; Registered &amp; Visited
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="thermal_receipt_wrapper" style="display:none;">
+                    <div id="thermal_receipt">
+                        <div class="tr_header">
+                            <div class="tr_clinic_name" id="tr_clinic_name">
+                                Clinic Fast Check-In
+                            </div>
+                            <div class="tr_divider">--------------------</div>
+                            <div class="tr_receipt_title">PATIENT TOKEN</div>
+                            <div class="tr_divider">--------------------</div>
+                        </div>
+                        <div class="tr_body">
+                            <div class="tr_token_block">
+                                <div class="tr_token_label">TOKEN NUMBER</div>
+                                <div class="tr_token_value" id="tr_token">--</div>
+                            </div>
+                            <div class="tr_divider">- - - - - - - - - - -</div>
+                            <table class="tr_detail_table">
+                                <tr>
+                                    <td class="tr_key">Patient</td>
+                                    <td class="tr_val" id="tr_patient_name">--</td>
+                                </tr>
+                                <tr>
+                                    <td class="tr_key">Doctor</td>
+                                    <td class="tr_val" id="tr_doctor">--</td>
+                                </tr>
+                                <tr>
+                                    <td class="tr_key">Department</td>
+                                    <td class="tr_val" id="tr_department">--</td>
+                                </tr>
+                                <tr>
+                                    <td class="tr_key">Fee Paid</td>
+                                    <td class="tr_val" id="tr_fee">--</td>
+                                </tr>
+                                <tr>
+                                    <td class="tr_key">Date</td>
+                                    <td class="tr_val" id="tr_date">--</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="tr_footer">
+                            <div class="tr_divider">--------------------</div>
+                            <div class="tr_thank_you">Thank you for visiting!</div>
+                            <div class="tr_powered">Powered by Clinic Fast Check-In</div>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_patient_checkin_dashboard" model="ir.actions.act_window">
+        <field name="name">Fast Check-In</field>
+        <field name="res_model">patient.checkin</field>
+        <field name="view_mode">form,list</field>
+        <field name="view_id" ref="view_patient_checkin_dashboard"/>
+        <field name="target">current</field>
+        <field name="context">{'default_booking_date': False}</field>
+    </record>
+
+    <record id="action_patient_checkin_list" model="ir.actions.act_window">
+        <field name="name">Patient Records</field>
+        <field name="res_model">patient.checkin</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_patient_checkin_search"/>
+        <field name="context">{'search_default_filter_today': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No check-in records yet. Use Fast Check-In to register patients!
+            </p>
+        </field>
+    </record>
+
+</odoo>

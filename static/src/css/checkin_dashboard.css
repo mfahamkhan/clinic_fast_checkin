@@ -1,0 +1,626 @@
+/* =======================================================================
+   clinic_fast_checkin — Dashboard & Thermal Receipt Styles
+   File: static/src/css/checkin_dashboard.css
+   ======================================================================= */
+
+/* -----------------------------------------------------------------------
+   CSS Custom Properties
+   ----------------------------------------------------------------------- */
+:root {
+    --fci-primary:        #1a6b5a;
+    --fci-primary-light:  #e8f5f1;
+    --fci-primary-dark:   #124d40;
+    --fci-accent:         #f0a500;
+    --fci-accent-light:   #fff8e6;
+    --fci-danger:         #d9534f;
+    --fci-success:        #27ae60;
+    --fci-text:           #2c3e50;
+    --fci-text-muted:     #7f8c8d;
+    --fci-border:         #dce3e0;
+    --fci-bg:             #f4f7f6;
+    --fci-card-bg:        #ffffff;
+    --fci-shadow:         0 2px 12px rgba(26,107,90,0.10);
+    --fci-shadow-lg:      0 6px 28px rgba(26,107,90,0.16);
+    --fci-radius:         10px;
+    --fci-radius-sm:      6px;
+    --fci-font-body:      'Segoe UI', system-ui, -apple-system, sans-serif;
+    --fci-font-mono:      'Courier New', Courier, monospace;
+}
+
+/* -----------------------------------------------------------------------
+   Dashboard Root Container (two-column layout)
+   ----------------------------------------------------------------------- */
+.clinic_fast_checkin_dashboard .o_form_sheet_bg,
+.clinic_fast_checkin_dashboard .o_form_sheet {
+    background: var(--fci-bg) !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+}
+
+.clinic_fast_checkin_dashboard .o_form_view {
+    background: var(--fci-bg);
+}
+
+.o_checkin_dashboard_root {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    min-height: calc(100vh - 120px);
+    font-family: var(--fci-font-body);
+    color: var(--fci-text);
+    box-sizing: border-box;
+}
+
+/* -----------------------------------------------------------------------
+   LEFT PANEL — Today's Ledger
+   ----------------------------------------------------------------------- */
+.o_checkin_ledger_panel {
+    flex: 1 1 55%;
+    min-width: 0;
+    background: var(--fci-card-bg);
+    border-radius: var(--fci-radius);
+    box-shadow: var(--fci-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--fci-border);
+}
+
+.o_checkin_ledger_header {
+    background: var(--fci-primary);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.o_checkin_ledger_title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.o_checkin_ledger_date {
+    font-size: 12px;
+    opacity: 0.85;
+    font-variant-numeric: tabular-nums;
+}
+
+/* -----------------------------------------------------------------------
+   Ledger Search Bar & Filter Buttons
+   ----------------------------------------------------------------------- */
+.o_checkin_ledger_search_bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #fff;
+    border-bottom: 1px solid var(--fci-border);
+    flex-shrink: 0;
+}
+
+.o_checkin_ledger_search_bar input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-family: var(--fci-font-body);
+    color: var(--fci-text);
+    border: 1.5px solid var(--fci-border);
+    border-radius: var(--fci-radius-sm);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: #f9fbfa;
+}
+
+.o_checkin_ledger_search_bar input:focus {
+    border-color: var(--fci-primary);
+    box-shadow: 0 0 0 3px rgba(26,107,90,0.10);
+    background: #fff;
+}
+
+.o_checkin_ledger_search_bar input::placeholder {
+    color: #b0bcb8;
+}
+
+.o_checkin_filter_btns {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.o_checkin_filter_btn {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--fci-font-body);
+    border: 1.5px solid var(--fci-border);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--fci-text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.o_checkin_filter_btn:hover {
+    border-color: var(--fci-primary);
+    color: var(--fci-primary);
+    background: var(--fci-primary-light);
+}
+
+.o_checkin_filter_btn.o_checkin_filter_active {
+    background: var(--fci-primary);
+    border-color: var(--fci-primary);
+    color: #fff;
+}
+
+.o_checkin_ledger_table_wrapper {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.o_checkin_ledger_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.o_checkin_ledger_table thead tr {
+    background: var(--fci-primary-light);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.o_checkin_ledger_table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--fci-primary-dark);
+    border-bottom: 2px solid var(--fci-border);
+    white-space: nowrap;
+}
+
+.o_checkin_ledger_table tbody tr {
+    transition: background 0.15s ease;
+    border-bottom: 1px solid #f0f3f2;
+}
+
+.o_checkin_ledger_table tbody tr:hover {
+    background: var(--fci-primary-light);
+}
+
+.o_checkin_ledger_table tbody td {
+    padding: 9px 14px;
+    vertical-align: middle;
+    font-size: 13px;
+    color: var(--fci-text);
+}
+
+.o_checkin_ledger_table .o_checkin_token_cell {
+    font-family: var(--fci-font-mono);
+    font-weight: 700;
+    color: var(--fci-primary);
+    font-size: 13px;
+}
+
+.o_checkin_status_badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.o_checkin_status_waiting {
+    background: var(--fci-accent-light);
+    color: #9a6700;
+    border: 1px solid #f5d588;
+}
+
+.o_checkin_status_visited {
+    background: #e8f8ef;
+    color: var(--fci-success);
+    border: 1px solid #a3e4bc;
+}
+
+.o_checkin_ledger_empty {
+    text-align: center;
+    color: var(--fci-text-muted);
+    padding: 40px 0 !important;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.o_checkin_ledger_summary {
+    background: #f8faf9;
+    border-top: 2px solid var(--fci-border);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fci-text-muted);
+    flex-shrink: 0;
+}
+
+#ledger_total_fees {
+    color: var(--fci-primary);
+    font-size: 13px;
+}
+
+/* -----------------------------------------------------------------------
+   RIGHT PANEL — Registration Card
+   ----------------------------------------------------------------------- */
+.o_checkin_form_panel {
+    flex: 0 0 380px;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_checkin_card {
+    background: var(--fci-card-bg);
+    border-radius: var(--fci-radius);
+    box-shadow: var(--fci-shadow-lg);
+    border: 1px solid var(--fci-border);
+    overflow: hidden;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_checkin_card_header {
+    background: linear-gradient(135deg, var(--fci-primary) 0%, var(--fci-primary-dark) 100%);
+    color: #fff;
+    padding: 20px 24px 18px;
+    text-align: center;
+}
+
+.o_checkin_card_icon {
+    font-size: 28px;
+    margin-bottom: 6px;
+    line-height: 1;
+}
+
+.o_checkin_card_title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.o_checkin_card_subtitle {
+    font-size: 11px;
+    opacity: 0.75;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+}
+
+.o_checkin_card_body {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1 1 auto;
+}
+
+/* -----------------------------------------------------------------------
+   Form Field Rows inside the card
+   ----------------------------------------------------------------------- */
+.o_checkin_field_row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.o_checkin_field_row:last-child {
+    margin-bottom: 0;
+}
+
+.o_checkin_label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--fci-text-muted);
+    margin-bottom: 5px;
+}
+
+/* Style the Odoo field widgets inside our card */
+.o_checkin_card .o_field_widget {
+    border: 1.5px solid var(--fci-border);
+    border-radius: var(--fci-radius-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: #fff;
+}
+
+.o_checkin_card .o_field_widget:focus-within {
+    border-color: var(--fci-primary);
+    box-shadow: 0 0 0 3px rgba(26,107,90,0.12);
+}
+
+.o_checkin_card .o_field_widget input,
+.o_checkin_card .o_field_widget .o_input {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--fci-text);
+}
+
+/* Token badge */
+.o_checkin_token_row {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.o_checkin_token_row .o_checkin_label {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.o_checkin_token_badge {
+    flex: 1;
+    font-family: var(--fci-font-mono);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--fci-primary);
+    background: var(--fci-primary-light);
+    border: 2px dashed var(--fci-primary);
+    border-radius: var(--fci-radius-sm);
+    padding: 7px 14px;
+    letter-spacing: 2px;
+    text-align: center;
+    min-width: 110px;
+    transition: all 0.3s ease;
+}
+
+.o_checkin_token_badge.o_token_assigned {
+    background: #e8f8ef;
+    border-color: var(--fci-success);
+    color: var(--fci-success);
+    animation: fci_token_pop 0.4s ease;
+}
+
+@keyframes fci_token_pop {
+    0%   { transform: scale(0.95); }
+    60%  { transform: scale(1.06); }
+    100% { transform: scale(1.00); }
+}
+
+/* -----------------------------------------------------------------------
+   Primary Action Button
+   ----------------------------------------------------------------------- */
+.o_checkin_action_row {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--fci-border);
+}
+
+.o_checkin_confirm_btn {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--fci-primary) 0%, var(--fci-primary-dark) 100%);
+    border: none;
+    border-radius: var(--fci-radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(26,107,90,0.30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.o_checkin_confirm_btn:hover {
+    background: linear-gradient(135deg, #1e7d6a 0%, #0f3d30 100%);
+    box-shadow: 0 5px 16px rgba(26,107,90,0.40);
+    transform: translateY(-1px);
+}
+
+.o_checkin_confirm_btn:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 6px rgba(26,107,90,0.25);
+}
+
+.o_checkin_done_badge {
+    text-align: center;
+    padding: 11px;
+    background: #e8f8ef;
+    color: var(--fci-success);
+    border-radius: var(--fci-radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    border: 2px solid #a3e4bc;
+}
+
+/* -----------------------------------------------------------------------
+   Responsive: stack on small screens
+   ----------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .o_checkin_dashboard_root {
+        flex-direction: column;
+    }
+    .o_checkin_form_panel {
+        flex: none;
+        min-width: 100%;
+    }
+}
+
+/* =======================================================================
+   THERMAL RECEIPT — Screen Reset
+   The receipt wrapper is always hidden on screen; only prints.
+   ======================================================================= */
+#thermal_receipt_wrapper {
+    display: none !important;
+}
+
+/* =======================================================================
+   THERMAL RECEIPT — @media print styles (80mm roll)
+   ======================================================================= */
+@media print {
+
+    /* Hide everything on the page */
+    body > * {
+        display: none !important;
+    }
+
+    /* Show ONLY our receipt wrapper */
+    #thermal_receipt_wrapper {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        z-index: 99999 !important;
+    }
+
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    #thermal_receipt {
+        width: 72mm;
+        margin: 0 auto;
+        padding: 4mm 3mm;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 11px;
+        color: #000;
+        background: #fff;
+        line-height: 1.45;
+    }
+
+    /* Header */
+    .tr_header {
+        text-align: center;
+        margin-bottom: 3mm;
+    }
+
+    .tr_clinic_name {
+        font-size: 15px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 2px;
+    }
+
+    .tr_receipt_title {
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 2px 0;
+    }
+
+    .tr_divider {
+        text-align: center;
+        letter-spacing: 0;
+        font-size: 10px;
+        margin: 1.5mm 0;
+        color: #555;
+    }
+
+    /* Token block */
+    .tr_token_block {
+        text-align: center;
+        margin: 3mm 0;
+    }
+
+    .tr_token_label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #555;
+    }
+
+    .tr_token_value {
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: 4px;
+        margin-top: 1mm;
+        border: 2px solid #000;
+        display: inline-block;
+        padding: 2mm 6mm;
+        border-radius: 3px;
+    }
+
+    /* Detail table */
+    .tr_detail_table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 2mm 0;
+    }
+
+    .tr_detail_table tr {
+        border-bottom: 1px dotted #ccc;
+    }
+
+    .tr_key {
+        font-weight: bold;
+        font-size: 10px;
+        text-transform: uppercase;
+        color: #444;
+        padding: 1.5mm 0;
+        width: 32%;
+        vertical-align: top;
+    }
+
+    .tr_val {
+        font-size: 11px;
+        padding: 1.5mm 0 1.5mm 2mm;
+        word-break: break-word;
+    }
+
+    /* Footer */
+    .tr_footer {
+        text-align: center;
+        margin-top: 3mm;
+    }
+
+    .tr_barcode_wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 2mm 0;
+    }
+
+    #tr_barcode_svg {
+        display: block;
+    }
+
+    .tr_barcode_text {
+        font-size: 9px;
+        letter-spacing: 1px;
+        margin-top: 1mm;
+        color: #333;
+    }
+
+    .tr_thank_you {
+        font-size: 10px;
+        font-style: italic;
+        margin-top: 2mm;
+        color: #555;
+    }
+
+    .tr_powered {
+        font-size: 8px;
+        color: #999;
+        margin-top: 1mm;
+    }
+}

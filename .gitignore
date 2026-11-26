@@ -1,0 +1,37 @@
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment and local configuration
+.env
+.env.*
+*.conf
+
+# Odoo generated files and logs
+*.log
+*.pid
+
+# Database backups and dumps
+*.dump
+*.sql
+*.backup
+
+# IDE settings
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*~

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Root Application Menu
+    ================================================================ -->
+    <menuitem
+        id="menu_clinic_checkin_root"
+        name="Clinic Check-In"
+        sequence="50"
+        web_icon="clinic_fast_checkin,static/description/icon.png"/>
+
+    <!-- ================================================================
+         Fast Check-In Dashboard (primary action)
+    ================================================================ -->
+    <menuitem
+        id="menu_fast_checkin_dashboard"
+        name="Fast Check-In"
+        parent="menu_clinic_checkin_root"
+        action="action_patient_checkin_dashboard"
+        sequence="10"/>
+
+    <!-- ================================================================
+         Patient Records (history)
+    ================================================================ -->
+    <menuitem
+        id="menu_patient_checkin_records"
+        name="Patient Records"
+        parent="menu_clinic_checkin_root"
+        action="action_patient_checkin_list"
+        sequence="20"/>
+
+    <!-- ================================================================
+         Configuration sub-menu
+    ================================================================ -->
+    <menuitem
+        id="menu_clinic_configuration"
+        name="Configuration"
+        parent="menu_clinic_checkin_root"
+        sequence="90"/>
+
+    <menuitem
+        id="menu_clinic_departments"
+        name="Departments"
+        parent="menu_clinic_configuration"
+        action="action_clinic_department"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_clinic_doctors"
+        name="Doctors"
+        parent="menu_clinic_configuration"
+        action="action_clinic_doctor"
+        sequence="20"/>
+
+</odoo>

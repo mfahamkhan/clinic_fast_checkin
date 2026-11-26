@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_clinic_department_user,clinic.department user,model_clinic_department,base.group_user,1,1,1,0
+access_clinic_department_manager,clinic.department manager,model_clinic_department,base.group_system,1,1,1,1
+access_clinic_doctor_user,clinic.doctor user,model_clinic_doctor,base.group_user,1,1,1,0
+access_clinic_doctor_manager,clinic.doctor manager,model_clinic_doctor,base.group_system,1,1,1,1
+access_patient_checkin_user,patient.checkin user,model_patient_checkin,base.group_user,1,1,1,0
+access_patient_checkin_manager,patient.checkin manager,model_patient_checkin,base.group_system,1,1,1,1
